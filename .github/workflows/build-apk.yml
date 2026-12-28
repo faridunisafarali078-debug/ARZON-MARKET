@@ -23,6 +23,8 @@ jobs:
         run: |
           flutter create . --org tj.arzonmarket --project-name arzon_market
           cp android_manifest_patch/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 35/' android/app/build.gradle
+          sed -i 's/compileSdk flutter.compileSdkVersion/compileSdk 35/' android/app/build.gradle
           flutter pub get
       - name: Build release APK
         working-directory: mobile

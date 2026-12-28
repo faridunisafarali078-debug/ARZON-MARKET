@@ -767,6 +767,60 @@ class _PaymentPageState extends State<PaymentPage> {
       if (mounted) setState(() => _loading = false);
     }
   }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Пардохти эълон')),
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Нархи ҷойгиркунӣ', style: TextStyle(color: Colors.grey)),
+              const SizedBox(height: 6),
+              const Text('25 сомонӣ', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: Color(0xFFFF7A00))),
+              const SizedBox(height: 12),
+              const Text('Ба рақам:', style: TextStyle(fontWeight: FontWeight.w700)),
+              SelectableText('+992711480202', style: Theme.of(context).textTheme.titleLarge),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 16),
+        DropdownButtonFormField<String>(
+          value: _bank,
+          decoration: const InputDecoration(labelText: 'Бонк', border: OutlineInputBorder()),
+          items: const [
+            'Душанбе Сити', 'Алиф', 'Эсхата', 'Спитамен', 'IBT', 'Ҳумо',
+          ].map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
+          onChanged: (v) => setState(() => _bank = v ?? _bank),
+        ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: _pickReceipt,
+          icon: const Icon(Icons.receipt_long),
+          label: Text(_receipt == null ? 'Фиристодани расиди пардохт' : 'Расид интихоб шуд'),
+        ),
+        const SizedBox(height: 16),
+        const Text(
+          'Пардохти устувор: интегратсияҳои расмии API-и бонкҳо барои кор кардан пешниҳоди тасдиқи дилхоҳ талаб мекунад.',
+          style: TextStyle(fontSize: 12, color: Colors.grey),
+        ),
+        const SizedBox(height: 16),
+        ElevatedButton(
+          onPressed: _loading ? null : _submit,
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFFF7A00),
+            foregroundColor: Colors.white,
+            minimumSize: const Size.fromHeight(52),
+          ),
+          child: _loading
+              ? const CircularProgressIndicator(color: Colors.white)
+              : const Text('Тасдиқи фиристодани расид'),
+        ),
+      ]),
+    );
+  }
 }
 
 class ChatPage extends StatefulWidget {
@@ -1120,54 +1174,5 @@ class _FavoritesPageState extends State<FavoritesPage> {
         ],
       );
     }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Пардохти эълон')),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('Нархи ҷойгиркунӣ', style: TextStyle(color: Colors.grey)),
-              const SizedBox(height: 6),
-              const Text('25 сомонӣ', style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: Color(0xFFFF7A00))),
-              const SizedBox(height: 12),
-              const Text('Ба рақам:', style: TextStyle(fontWeight: FontWeight.w700)),
-              SelectableText('+992711480202', style: Theme.of(context).textTheme.titleLarge),
-            ]),
-          ),
-        ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<String>(
-          value: _bank,
-          decoration: const InputDecoration(labelText: 'Бонк', border: OutlineInputBorder()),
-          items: const [
-            'Душанбе Сити', 'Алиф', 'Эсхата', 'Спитамен', 'IBT', 'Ҳумо',
-          ].map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
-          onChanged: (v) => setState(() => _bank = v ?? _bank),
-        ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: _pickReceipt,
-          icon: const Icon(Icons.receipt_long),
-          label: Text(_receipt == null ? 'Фиристодани расиди пардохт' : 'Расид интихоб шуд'),
-        ),
-        const SizedBox(height: 16),
-        const Text(
-          'Пардохти устувор: интегратсияҳои расмии API-и бонкҳоро пеш аз кор истифода кардани даромад додани раками шохиси иҷозатномавӣ талаб мекунанд.',
-          style: TextStyle(fontSize: 12, color: Colors.grey),
-        ),
-        const SizedBox(height: 16),
-        ElevatedButton(
-          onPressed: _loading ? null : _submit,
-          style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFF7A00), foregroundColor: Colors.white,
-              minimumSize: const Size.fromHeight(52)),
-          child: _loading ? const CircularProgressIndicator(color: Colors.white) : const Text('Тасдиқи фиристодани расид'),
-        ),
-      ]),
-    );
   }
 }
