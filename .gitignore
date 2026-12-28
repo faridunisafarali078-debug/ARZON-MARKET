@@ -155,3 +155,25 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+# Backend
+backend/.env
+backend/node_modules/
+backend/uploads/
+
+# Flutter
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/.gradle/
+mobile/android/local.properties
+
+# Signing and secrets
+*.jks
+*.keystore
+*.key
+arzon-market.zip
+
+# OS
+.DS_Store
+Thumbs.db
