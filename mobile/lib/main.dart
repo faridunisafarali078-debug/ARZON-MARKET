@@ -63,7 +63,6 @@ class _ArzonMarketAppState extends State<ArzonMarketApp> {
       home: HomePage(onLocaleChanged: _setLocale),
     );
   }
-}
 
 class Api {
   static String get base => _apiBase.replaceAll(RegExp(r'/+$'), '');
