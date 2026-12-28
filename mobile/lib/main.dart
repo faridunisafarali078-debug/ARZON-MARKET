@@ -62,7 +62,6 @@ class _ArzonMarketAppState extends State<ArzonMarketApp> {
       home: HomePage(onLocaleChanged: setLocale),
     );
   }
-}
 
 class Api {
   static String get base => apiBase.replaceAll(RegExp(r'/+$'), '');
@@ -1010,14 +1009,87 @@ class _PaymentPageState extends State<PaymentPage> {
     }
   }
 
-  class FavoritesPage extends StatefulWidget {
-    const FavoritesPage({super.key});
-
-    @override
-    State<FavoritesPage> createState() => _FavoritesPageState();
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Пардохти эълон')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Нархи ҷойгиркунӣ', style: TextStyle(color: Colors.grey)),
+                  const SizedBox(height: 6),
+                  const Text(
+                    '25 сомонӣ',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w900,
+                      color: Color(0xFFFF7A00),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text('Ба рақам:', style: TextStyle(fontWeight: FontWeight.w700)),
+                  SelectableText(
+                    '+992711480202',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<String>(
+            value: bank,
+            decoration: const InputDecoration(
+              labelText: 'Бонк',
+              border: OutlineInputBorder(),
+            ),
+            items: const [
+              'Душанбе Сити',
+              'Алиф',
+              'Эсхата',
+              'Спитамен',
+              'IBT',
+              'Ҳумо',
+            ].map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
+            onChanged: (value) => setState(() => bank = value ?? bank),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Пардохти расмӣ: API-и бонкҳоро пас аз гирифтани мазмунҳои иҷозатномавӣ истифода баред.',
+            style: TextStyle(fontSize: 12, color: Colors.grey),
+          ),
+          const SizedBox(height: 16),
+          ElevatedButton(
+            onPressed: loading ? null : submit,
+            style: ElevatedButton.styleFrom(
+              backgroundColor: const Color(0xFFFF7A00),
+              foregroundColor: Colors.white,
+              minimumSize: const Size.fromHeight(52),
+            ),
+            child: loading
+                ? const CircularProgressIndicator(color: Colors.white)
+                : const Text('Тасдиқи фиристодани дархост'),
+          ),
+        ],
+      ),
+    );
   }
+}
 
-  class _FavoritesPageState extends State<FavoritesPage> {
+class FavoritesPage extends StatefulWidget {
+  const FavoritesPage({super.key});
+
+  @override
+  State<FavoritesPage> createState() => _FavoritesPageState();
+}
+
+class _FavoritesPageState extends State<FavoritesPage> {
     bool loading = true;
     List<dynamic> items = [];
 
