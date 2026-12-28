@@ -767,86 +767,87 @@ class _PaymentPageState extends State<PaymentPage> {
       if (mounted) setState(() => _loading = false);
     }
   }
+}
 
-  class ChatPage extends StatefulWidget {
-    final Map<String, dynamic> ad;
-    const ChatPage({super.key, required this.ad});
+class ChatPage extends StatefulWidget {
+  final Map<String, dynamic> ad;
+  const ChatPage({super.key, required this.ad});
 
-    @override
-    State<ChatPage> createState() => _ChatPageState();
+  @override
+  State<ChatPage> createState() => _ChatPageState();
+}
+
+class _ChatPageState extends State<ChatPage> {
+  final _text = TextEditingController();
+  final List<String> _messages = [];
+
+  Future<void> _send() async {
+    if (_text.text.trim().isEmpty) return;
+    final text = _text.text.trim();
+    setState(() {
+      _messages.insert(0, text);
+      _text.clear();
+    });
   }
 
-  class _ChatPageState extends State<ChatPage> {
-    final _text = TextEditingController();
-    final List<String> _messages = [];
-
-    Future<void> _send() async {
-      if (_text.text.trim().isEmpty) return;
-      final text = _text.text.trim();
-      setState(() {
-        _messages.insert(0, text);
-        _text.clear();
-      });
-    }
-
-    @override
-    Widget build(BuildContext context) {
-      return Scaffold(
-        appBar: AppBar(title: Text('${widget.ad['title']}')),
-        body: Column(children: [
-          Expanded(
-            child: _messages.isEmpty
-                ? const Center(child: Text('Паёми аввалро нависед'))
-                : ListView.builder(
-                    reverse: true,
-                    padding: const EdgeInsets.all(16),
-                    itemCount: _messages.length,
-                    itemBuilder: (_, i) => Align(
-                      alignment: Alignment.centerRight,
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 8),
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFFF7A00),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Text(_messages[i], style: const TextStyle(color: Colors.white)),
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('${widget.ad['title']}')),
+      body: Column(children: [
+        Expanded(
+          child: _messages.isEmpty
+              ? const Center(child: Text('Паёми аввалро нависед'))
+              : ListView.builder(
+                  reverse: true,
+                  padding: const EdgeInsets.all(16),
+                  itemCount: _messages.length,
+                  itemBuilder: (_, i) => Align(
+                    alignment: Alignment.centerRight,
+                    child: Container(
+                      margin: const EdgeInsets.only(bottom: 8),
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFFF7A00),
+                        borderRadius: BorderRadius.circular(14),
                       ),
+                      child: Text(_messages[i], style: const TextStyle(color: Colors.white)),
                     ),
                   ),
-          ),
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Row(children: [
-                Expanded(
-                  child: TextField(
-                    controller: _text,
-                    decoration: const InputDecoration(hintText: 'Паём...', border: OutlineInputBorder()),
-                  ),
                 ),
-                const SizedBox(width: 8),
-                IconButton.filled(
-                  onPressed: _send,
-                  icon: const Icon(Icons.send),
-                  style: IconButton.styleFrom(backgroundColor: const Color(0xFFFF7A00)),
+        ),
+        SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(children: [
+              Expanded(
+                child: TextField(
+                  controller: _text,
+                  decoration: const InputDecoration(hintText: 'Паём...', border: OutlineInputBorder()),
                 ),
-              ]),
-            ),
+              ),
+              const SizedBox(width: 8),
+              IconButton.filled(
+                onPressed: _send,
+                icon: const Icon(Icons.send),
+                style: IconButton.styleFrom(backgroundColor: const Color(0xFFFF7A00)),
+              ),
+            ]),
           ),
-        ]),
-      );
-    }
+        ),
+      ]),
+    );
   }
+}
 
-  class FavoritesPage extends StatefulWidget {
-    const FavoritesPage({super.key});
+class FavoritesPage extends StatefulWidget {
+  const FavoritesPage({super.key});
 
-    @override
-    State<FavoritesPage> createState() => _FavoritesPageState();
-  }
+  @override
+  State<FavoritesPage> createState() => _FavoritesPageState();
+}
 
-  class _FavoritesPageState extends State<FavoritesPage> {
+class _FavoritesPageState extends State<FavoritesPage> {
     bool _loading = true;
     List<dynamic> _items = [];
 
